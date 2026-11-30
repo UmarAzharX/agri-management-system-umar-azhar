@@ -1,0 +1,492 @@
+{
+  "crops": {
+    "title": "Crops",
+    "single": "crop",
+    "fields": [
+      {
+        "id": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "field",
+        "label": "Field",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "plantingDate",
+        "label": "Planting date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "cuttingDate",
+        "label": "Cutting date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "healthScore",
+        "label": "Health score",
+        "type": "number",
+        "initial": 100,
+        "required": false
+      },
+      {
+        "id": "status",
+        "label": "Status",
+        "type": "select",
+        "options": ["Healthy", "Needs Attention", "Critical"],
+        "initial": "Healthy",
+        "required": false
+      },
+      {
+        "id": "expectedQty",
+        "label": "Expected quantity",
+        "type": "number",
+        "initial": 0,
+        "required": false
+      },
+      {
+        "id": "harvestQty",
+        "label": "Harvest quantity",
+        "type": "number",
+        "initial": 0,
+        "required": false
+      }
+    ]
+  },
+  "orders": {
+    "title": "Orders",
+    "single": "order",
+    "fields": [
+      {
+        "id": "cropId",
+        "label": "Crop",
+        "type": "relation",
+        "required": true,
+        "source": "crops"
+      },
+      {
+        "id": "quantity",
+        "label": "Quantity",
+        "type": "number",
+        "required": true
+      },
+      {
+        "id": "orderDate",
+        "label": "Order date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "status",
+        "label": "Status",
+        "type": "select",
+        "options": ["Pending", "Delivered", "Cancelled"],
+        "required": true
+      }
+    ]
+  },
+  "buyers": {
+    "title": "Buyers",
+    "single": "buyer",
+    "fields": [
+      {
+        "id": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "cnic",
+        "label": "CNIC",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "photoUrl",
+        "label": "Photo",
+        "type": "file",
+        "required": true
+      },
+      {
+        "id": "cropId",
+        "label": "Crop",
+        "type": "relation",
+        "required": true,
+        "source": "crops"
+      },
+      {
+        "id": "quantity",
+        "label": "Quantity",
+        "type": "number",
+        "required": true
+      },
+      {
+        "id": "date",
+        "label": "Date",
+        "type": "date",
+        "required": true
+      }
+    ]
+  },
+  "tasks": {
+    "title": "Tasks",
+    "single": "task",
+    "fields": [
+      {
+        "id": "title",
+        "label": "Title",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "type",
+        "label": "Type",
+        "type": "select",
+        "options": ["Irrigation", "Fertilizer", "Spraying", "Labour"],
+        "required": true
+      },
+      {
+        "id": "cropId",
+        "label": "Crop",
+        "type": "relation",
+        "required": false,
+        "source": "crops"
+      },
+      {
+        "id": "dueDate",
+        "label": "Due date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "status",
+        "label": "Status",
+        "type": "select",
+        "options": ["Pending", "Done", "Overdue"],
+        "required": true
+      }
+    ]
+  },
+  "expenses": {
+    "title": "Expenses",
+    "single": "expense",
+    "fields": [
+      {
+        "id": "cropId",
+        "label": "Crop",
+        "type": "relation",
+        "required": false,
+        "source": "crops"
+      },
+      {
+        "id": "category",
+        "label": "Category",
+        "type": "select",
+        "options": ["Seeds", "Fertilizer", "Labour", "Fuel", "Repair", "Other"],
+        "required": true
+      },
+      {
+        "id": "amount",
+        "label": "Amount",
+        "type": "number",
+        "required": true
+      },
+      {
+        "id": "date",
+        "label": "Date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "note",
+        "label": "Note",
+        "type": "text",
+        "required": false
+      }
+    ]
+  },
+  "inventory": {
+    "title": "Inventory",
+    "single": "inventory",
+    "fields": [
+      {
+        "id": "item",
+        "label": "Item",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "type",
+        "label": "Type",
+        "type": "select",
+        "options": ["Fertilizer", "Pesticide", "Seed"],
+        "required": true
+      },
+      {
+        "id": "qty",
+        "label": "Quantity",
+        "type": "number",
+        "required": true
+      },
+      {
+        "id": "minQty",
+        "label": "Minimum quantity",
+        "type": "number",
+        "required": true
+      },
+      {
+        "id": "unit",
+        "label": "Unit",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "workers": {
+    "title": "Workers",
+    "single": "worker",
+    "fields": [
+      {
+        "id": "fullName",
+        "label": "Full name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "cnic",
+        "label": "CNIC",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "phone",
+        "label": "Phone",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "role",
+        "label": "Role",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "dailyWage",
+        "label": "Daily wage",
+        "type": "number",
+        "required": true
+      },
+      {
+        "id": "joinDate",
+        "label": "Join date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "status",
+        "label": "Status",
+        "type": "select",
+        "options": ["Active", "Inactive"],
+        "required": true
+      }
+    ]
+  },
+  "attendance": {
+    "title": "Attendance",
+    "single": "attendance",
+    "fields": [
+      {
+        "id": "workerId",
+        "label": "Worker",
+        "type": "relation",
+        "required": true,
+        "source": "workers"
+      },
+      {
+        "id": "date",
+        "label": "Date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "status",
+        "label": "Status",
+        "type": "select",
+        "options": ["Present", "Absent", "Half-day", "Leave"],
+        "required": true
+      },
+      {
+        "id": "note",
+        "label": "Note",
+        "type": "text",
+        "required": false
+      }
+    ]
+  },
+  "equipment": {
+    "title": "Equipment",
+    "single": "equipment",
+    "fields": [
+      {
+        "id": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "type",
+        "label": "Type",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "purchaseDate",
+        "label": "Purchase date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "status",
+        "label": "Status",
+        "type": "select",
+        "options": ["Active", "Under Repair", "Idle"],
+        "required": true
+      },
+      {
+        "id": "lastServiceDate",
+        "label": "Last service date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "serviceIntervalDays",
+        "label": "Service interval days",
+        "type": "number",
+        "required": true
+      },
+      {
+        "id": "notes",
+        "label": "Notes",
+        "type": "text",
+        "required": false
+      }
+    ]
+  },
+  "maintenance": {
+    "title": "Maintenance",
+    "single": "maintenance",
+    "fields": [
+      {
+        "id": "equipmentId",
+        "label": "Equipment",
+        "type": "relation",
+        "required": true,
+        "source": "equipment"
+      },
+      {
+        "id": "date",
+        "label": "Date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "description",
+        "label": "Description",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "cost",
+        "label": "Cost",
+        "type": "number",
+        "required": true
+      },
+      {
+        "id": "performedBy",
+        "label": "Performed by",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "activity": {
+    "title": "Activity",
+    "single": "activity",
+    "fields": [
+      {
+        "id": "user",
+        "label": "User",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "action",
+        "label": "Action",
+        "type": "select",
+        "options": ["add", "edit", "delete"],
+        "required": true
+      },
+      {
+        "id": "entity",
+        "label": "Entity",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "entityId",
+        "label": "Entity id",
+        "type": "relation",
+        "required": true
+      },
+      {
+        "id": "timestamp",
+        "label": "Timestamp",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "users": {
+    "title": "Users",
+    "single": "account",
+    "fields": [
+      {
+        "id": "fullName",
+        "label": "Full name",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "username",
+        "label": "Username",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "type": "email",
+        "required": true
+      },
+      {
+        "id": "password",
+        "label": "Password",
+        "type": "password",
+        "required": true
+      },
+      {
+        "id": "role",
+        "label": "Role",
+        "type": "select",
+        "options": ["admin", "manager"],
+        "initial": "manager",
+        "required": false
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
-# Agriculture Management API
+# Agriculture Management System
 
-Umar Azhar · U Devs Batch 6 · Backend project
+Umar Azhar · U Devs Batch 6 · React, Redux, Express and PostgreSQL
 
 An Express API for managing crops, sales, field work and equipment. Sequelize stores records in PostgreSQL. Public signup creates a manager. Managers can read and add farm records. Administrators also edit and delete records and manage accounts. The API records changes in the activity log.
 
@@ -18,6 +18,35 @@ npm run dev
 ~~~
 
 Open http://127.0.0.1:5000/api/health. In a second terminal in backend, run npm test. This exercises registration, duplicate rejection, authentication, crop CRUD, permissions, buyer uploads, duplicate CNIC and stock validation. The tests remove their sample records and leave activity history. For interactive testing, import Agriculture.postman_collection.json into Postman and run its requests in order.
+
+## Open the frontend
+
+Keep the backend running. Open a separate terminal in the frontend folder and run these commands.
+
+~~~powershell
+npm ci
+npm run dev
+~~~
+
+Open http://127.0.0.1:5173 and sign in with a demo account from the table below, or use **Create a manager account**. Vite forwards API and buyer image requests to the backend on port 5000. Run npm run build inside frontend to produce a production bundle. For a separate API origin, configure VITE_API_URL and allow the frontend origin in Express.
+
+React renders the farm records from the Redux store. Axios attaches the signed-in user's token to API requests. Saving a form sends the change to Express and reloads the records from PostgreSQL. Refreshing the page restores the session and fetches fresh data.
+
+## Browser walkthrough
+
+The overview shows crop health, open tasks and low inventory.
+
+![Farm overview with live crop health](docs/screenshots/overview.png)
+
+A signed-in manager can view the crop register and add a crop. Refreshing preserves the new record and the login session.
+
+![Manager crop register with the Add crop control](docs/screenshots/manager-crops.png)
+
+An administrator can edit the same record or delete it after confirmation. The API also checks the role on each protected change.
+
+![Administrator crop register with Edit and Delete actions](docs/screenshots/admin-crops.png)
+
+Browser verification covered manager signup and sign-in, persistence after refresh, a buyer photo upload, create/edit/delete operations across all ten farm modules, account management and the activity log.
 
 ## Local training accounts
 
@@ -46,8 +75,9 @@ Buyers use multipart form data with name, cnic, cropId, quantity, date and a pho
 
 For a crop edit, Express matches PUT /api/crops/:id. The authentication middleware verifies the JWT, loads the current user and checks for the admin role. The controller updates the crop through Sequelize, records the action and returns JSON.
 
-This repository covers the backend portion of the Batch 6 guide. There is no existing React project in this submission.
+The React client lives in frontend and the Express service lives in backend.
 
 ## Verified on Windows
 
 Both automated API workflows passed against the local PostgreSQL instance. The Postman collection completed 10 requests and 20 assertions with zero failures. Run npm run test:postman inside backend to repeat the collection with Newman.
+
