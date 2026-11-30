@@ -81,3 +81,9 @@ The React client lives in frontend and the Express service lives in backend.
 
 Both automated API workflows passed against the local PostgreSQL instance. The Postman collection completed 10 requests and 20 assertions with zero failures. Run npm run test:postman inside backend to repeat the collection with Newman.
 
+
+### API test results
+
+The Postman collection runner (Newman) sent 10 requests to the local API and passed all 20 assertions. The screenshot shows the admin delete request succeeding, an unauthenticated request returning HTTP 401, and the run totals.
+
+![Newman API test run showing 10 requests, 20 assertions and zero failures](docs/screenshots/api-test-results.png)
