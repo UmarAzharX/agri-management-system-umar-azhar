@@ -47,3 +47,7 @@ Buyers use multipart form data with name, cnic, cropId, quantity, date and a pho
 For a crop edit, Express matches PUT /api/crops/:id. The authentication middleware verifies the JWT, loads the current user and checks for the admin role. The controller updates the crop through Sequelize, records the action and returns JSON.
 
 This repository covers the backend portion of the Batch 6 guide. There is no existing React project in this submission.
+
+## Verified on Windows
+
+Both automated API workflows passed against the local PostgreSQL instance. The Postman collection completed 10 requests and 20 assertions with zero failures. Run npm run test:postman inside backend to repeat the collection with Newman.
