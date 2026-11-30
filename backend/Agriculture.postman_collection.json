@@ -1,0 +1,289 @@
+{
+  "info": {
+    "name": "U Devs Agriculture API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:5000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "API health",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/health",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+              "pm.test('Response envelope', () => pm.expect(pm.response.json().succeeded).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in as admin",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/users/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin@123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+              "pm.test('Response envelope', () => pm.expect(pm.response.json().succeeded).to.eql(true));",
+              "pm.collectionVariables.set('adminToken',pm.response.json().user.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in as manager",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/users/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"manager\",\n  \"password\": \"Manager@123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+              "pm.test('Response envelope', () => pm.expect(pm.response.json().succeeded).to.eql(true));",
+              "pm.collectionVariables.set('managerToken',pm.response.json().user.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List crops",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/crops",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+              "pm.test('Response envelope', () => pm.expect(pm.response.json().succeeded).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add a test crop",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/crops",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Maize\",\n  \"field\": \"Test Field\",\n  \"cuttingDate\": \"2026-12-10\",\n  \"harvestQty\": 20\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', () => pm.response.to.have.status(201));",
+              "pm.test('Response envelope', () => pm.expect(pm.response.json().succeeded).to.eql(true));",
+              "pm.collectionVariables.set('cropId',pm.response.json().data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Manager edit denied",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/crops/{{cropId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"field\": \"Plot B\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', () => pm.response.to.have.status(403));",
+              "pm.test('Response envelope', () => pm.expect(pm.response.json().succeeded).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Manager delete denied",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/crops/{{cropId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{managerToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', () => pm.response.to.have.status(403));",
+              "pm.test('Response envelope', () => pm.expect(pm.response.json().succeeded).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin edit allowed",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/crops/{{cropId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"field\": \"Plot B\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+              "pm.test('Response envelope', () => pm.expect(pm.response.json().succeeded).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin delete allowed",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/crops/{{cropId}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', () => pm.response.to.have.status(200));",
+              "pm.test('Response envelope', () => pm.expect(pm.response.json().succeeded).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing token denied",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/crops",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Expected HTTP status', () => pm.response.to.have.status(401));",
+              "pm.test('Response envelope', () => pm.expect(pm.response.json().succeeded).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

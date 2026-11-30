@@ -1,0 +1,29 @@
+{
+  "name": "udevs-agriculture-api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node seed.js",
+    "test:db": "node testConnection.js",
+    "test": "node --test test/api.test.js"
+  },
+  "dependencies": {
+    "express": "latest",
+    "cors": "latest",
+    "helmet": "latest",
+    "dotenv": "latest",
+    "sequelize": "^6.37.0",
+    "pg": "latest",
+    "pg-hstore": "latest",
+    "bcryptjs": "latest",
+    "jsonwebtoken": "latest",
+    "multer": "latest",
+    "morgan": "latest",
+    "express-rate-limit": "latest"
+  },
+  "devDependencies": {
+    "nodemon": "latest"
+  }
+}
