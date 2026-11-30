@@ -26,6 +26,7 @@ app.use(notFound); app.use(errorHandler);
 const PORT = process.env.PORT_NAME || 5000;
 sequelize.authenticate()
   .then(() => sequelize.sync())          // creates / updates all tables automatically
+  .then(() => sequelize.query('ALTER TABLE buyers ADD COLUMN IF NOT EXISTS "saleAmount" NUMERIC(12,2)'))
   .then(() => app.listen(PORT, "127.0.0.1", () => console.log(`Server running on http://localhost:${PORT}`)))
   .catch((e) => { process.exitCode = 1; console.error("Startup failed:", e.message); });
 

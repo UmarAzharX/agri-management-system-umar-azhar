@@ -7,5 +7,6 @@ module.exports = db.define("Buyer", {
   photoUrl: { type: T.STRING, allowNull: false },
   cropId: { type: T.UUID, allowNull: false },
   quantity: { type: T.DECIMAL(12,2), allowNull: false, validate: { min: 0 } },
+  saleAmount: { type: T.DECIMAL(12,2), allowNull: true, validate: { min: 0 } },
   date: { type: T.DATEONLY, allowNull: false },
 }, { tableName: "buyers" });

@@ -34,7 +34,12 @@ React renders the farm records from the Redux store. Axios attaches the signed-i
 
 ## Browser walkthrough
 
-The overview shows crop health, open tasks and low inventory.
+The overview shows crop health, open tasks, low inventory and four measures from the API records.
+
+- Crops are due when their cutting date is today or earlier and no harvest quantity has been recorded.
+- Workers present counts today's Present and Half-day attendance records.
+- Equipment is due when its service interval has elapsed since the last service, or since purchase for its first service.
+- Profit by crop is total recorded buyer sales in PKR minus expenses assigned to that crop. Enter the total sale amount on the buyer form. If a sale has no amount, the dashboard flags the missing figure. General farm expenses are excluded.
 
 ![Farm overview with live crop health](docs/screenshots/overview.png)
 

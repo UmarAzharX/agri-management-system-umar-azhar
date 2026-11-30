@@ -1,3 +1,4 @@
+import { dashboardFigures } from "./dashboard";
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { Provider, useDispatch, useSelector } from "react-redux";
@@ -245,6 +246,7 @@ function Workspace({ user }) {
         body = new FormData();
         Object.entries(values).forEach(([k, v]) => {
           if (v != null) body.append(k, v);
+          else if (k === "saleAmount") body.append(k, "");
         });
       }
       if (edit.row) await api.put("/" + page + "/" + edit.row.id, body);
@@ -300,6 +302,10 @@ function Workspace({ user }) {
       String(v).toLowerCase().includes(search.toLowerCase()),
     ),
   );
+  const date = new Date();
+  const today = new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+  const figures = dashboardFigures(records, today);
+  const money = value => value == null ? "Sale amount missing" : value.toLocaleString("en-PK", {minimumFractionDigits:2, maximumFractionDigits:2});
   const cropList = records.crops || [],
     inventory = records.inventory || [],
     tasks = records.tasks || [];
@@ -383,6 +389,9 @@ function Workspace({ user }) {
             <div className="cards">
               {[
                 ["Crops", cropList.length, "crops"],
+                ["Crops due for harvest", figures.dueCrops, "crops"],
+                ["Workers present today", figures.present, "attendance"],
+                ["Equipment due for service", figures.serviceDue, "equipment"],
                 [
                   "Open tasks",
                   tasks.filter((r) => r.status !== "Done").length,
@@ -395,12 +404,15 @@ function Workspace({ user }) {
                   "inventory",
                 ],
               ].map(([label, n, k]) => (
-                <button key={k} onClick={() => nav(k)}>
+                <button key={label} onClick={() => nav(k)}>
                   <span>{label}</span>
                   <strong>{loading ? "…" : n}</strong>
                 </button>
               ))}
             </div>
+            <h2>Profit by crop</h2>
+            <div className="panel scroll"><table><thead><tr><th>Crop</th><th>Field</th><th>Sales (PKR)</th><th>Crop expenses (PKR)</th><th>Profit (PKR)</th></tr></thead>
+              <tbody>{figures.profits.map(({crop,revenue,expenses,profit})=><tr key={crop.id}><td>{crop.name}</td><td>{crop.field}</td><td>{money(revenue)}</td><td>{money(expenses)}</td><td>{money(profit)}</td></tr>)}</tbody></table></div>
             <h2>Crop health</h2>
             <div className="panel">
               {cropList.map((r) => (
@@ -526,3 +538,4 @@ createRoot(document.getElementById("root")).render(
     <App />
   </Provider>,
 );
+

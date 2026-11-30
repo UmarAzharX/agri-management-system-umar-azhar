@@ -29,7 +29,7 @@ async function save(req, res, action) {
         await row.destroy({ transaction });
         result = { id };
       } else {
-        const { name, cnic, cropId, quantity, date } = { ...row?.toJSON(), ...req.body };
+        const { name, cnic, cropId, quantity, date, saleAmount } = { ...row?.toJSON(), ...req.body };
         if (!/^[A-Za-z ]{3,}$/.test(name || '')) invalid('Enter a buyer name of at least three letters');
         if (!/^\d{5}-\d{7}-\d$/.test(cnic || '')) invalid('Use CNIC format 12345-1234567-1');
         if (!Number.isFinite(Number(quantity)) || Number(quantity) <= 0) invalid('Quantity must be positive');
@@ -51,7 +51,7 @@ async function save(req, res, action) {
           photoUrl = newPhoto;
         }
         if (!photoUrl) invalid('Buyer photo is required');
-        const values = { name, cnic, cropId, quantity, date, photoUrl };
+        const values = { name, cnic, cropId, quantity, date, photoUrl, saleAmount: saleAmount === "" ? null : saleAmount };
         result = row ? await row.update(values, { transaction }) : await Buyer.create(values, { transaction });
       }
       await Activity.create({ user: req.user.username, action, entity: 'buyer', entityId: result.id }, { transaction });

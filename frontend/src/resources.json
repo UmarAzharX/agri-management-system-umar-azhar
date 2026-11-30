@@ -38,7 +38,11 @@
         "id": "status",
         "label": "Status",
         "type": "select",
-        "options": ["Healthy", "Needs Attention", "Critical"],
+        "options": [
+          "Healthy",
+          "Needs Attention",
+          "Critical"
+        ],
         "initial": "Healthy",
         "required": false
       },
@@ -85,7 +89,11 @@
         "id": "status",
         "label": "Status",
         "type": "select",
-        "options": ["Pending", "Delivered", "Cancelled"],
+        "options": [
+          "Pending",
+          "Delivered",
+          "Cancelled"
+        ],
         "required": true
       }
     ]
@@ -130,6 +138,12 @@
         "label": "Date",
         "type": "date",
         "required": true
+      },
+      {
+        "id": "saleAmount",
+        "label": "Total sale amount (PKR)",
+        "type": "number",
+        "required": false
       }
     ]
   },
@@ -147,7 +161,12 @@
         "id": "type",
         "label": "Type",
         "type": "select",
-        "options": ["Irrigation", "Fertilizer", "Spraying", "Labour"],
+        "options": [
+          "Irrigation",
+          "Fertilizer",
+          "Spraying",
+          "Labour"
+        ],
         "required": true
       },
       {
@@ -167,7 +186,11 @@
         "id": "status",
         "label": "Status",
         "type": "select",
-        "options": ["Pending", "Done", "Overdue"],
+        "options": [
+          "Pending",
+          "Done",
+          "Overdue"
+        ],
         "required": true
       }
     ]
@@ -187,7 +210,14 @@
         "id": "category",
         "label": "Category",
         "type": "select",
-        "options": ["Seeds", "Fertilizer", "Labour", "Fuel", "Repair", "Other"],
+        "options": [
+          "Seeds",
+          "Fertilizer",
+          "Labour",
+          "Fuel",
+          "Repair",
+          "Other"
+        ],
         "required": true
       },
       {
@@ -224,7 +254,11 @@
         "id": "type",
         "label": "Type",
         "type": "select",
-        "options": ["Fertilizer", "Pesticide", "Seed"],
+        "options": [
+          "Fertilizer",
+          "Pesticide",
+          "Seed"
+        ],
         "required": true
       },
       {
@@ -291,7 +325,10 @@
         "id": "status",
         "label": "Status",
         "type": "select",
-        "options": ["Active", "Inactive"],
+        "options": [
+          "Active",
+          "Inactive"
+        ],
         "required": true
       }
     ]
@@ -317,7 +354,12 @@
         "id": "status",
         "label": "Status",
         "type": "select",
-        "options": ["Present", "Absent", "Half-day", "Leave"],
+        "options": [
+          "Present",
+          "Absent",
+          "Half-day",
+          "Leave"
+        ],
         "required": true
       },
       {
@@ -354,7 +396,11 @@
         "id": "status",
         "label": "Status",
         "type": "select",
-        "options": ["Active", "Under Repair", "Idle"],
+        "options": [
+          "Active",
+          "Under Repair",
+          "Idle"
+        ],
         "required": true
       },
       {
@@ -428,7 +474,11 @@
         "id": "action",
         "label": "Action",
         "type": "select",
-        "options": ["add", "edit", "delete"],
+        "options": [
+          "add",
+          "edit",
+          "delete"
+        ],
         "required": true
       },
       {
@@ -483,7 +533,10 @@
         "id": "role",
         "label": "Role",
         "type": "select",
-        "options": ["admin", "manager"],
+        "options": [
+          "admin",
+          "manager"
+        ],
         "initial": "manager",
         "required": false
       }
